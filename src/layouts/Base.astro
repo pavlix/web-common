@@ -15,6 +15,12 @@ interface Props {
   description?: string;
   showHeader?: boolean;
   hamburgerNav?: boolean;
+  entity?: {
+    type: "Person" | "Organization";
+    name: string;
+    url: string;
+    image?: string;
+  };
 }
 
 const {
@@ -28,9 +34,45 @@ const {
   description,
   showHeader = true,
   hamburgerNav = true,
+  entity,
 } = Astro.props;
 
 const currentYear = new Date().getFullYear();
+const siteUrl = Astro.site?.toString().replace(/\/$/, "");
+const pageUrl = siteUrl
+  ? new URL(Astro.url.pathname, siteUrl).toString()
+  : Astro.url.toString();
+const websiteId = `${siteUrl ?? pageUrl}/#website`;
+const entityId = entity ? `${entity.url}#${entity.type.toLowerCase()}` : undefined;
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: siteUrl ?? pageUrl,
+      name: siteTitle,
+    },
+    ...(entity
+      ? [{
+          "@type": entity.type,
+          "@id": entityId,
+          name: entity.name,
+          url: entity.url,
+          ...(entity.image ? { image: new URL(entity.image, siteUrl ?? pageUrl).toString() } : {}),
+        }]
+      : []),
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      ...(description ? { description } : {}),
+      isPartOf: { "@id": websiteId },
+      ...(entityId ? { about: { "@id": entityId } } : {}),
+    },
+  ],
+}).replace(/</g, "\\u003c");
 ---
 
 <!DOCTYPE html>
@@ -42,6 +84,7 @@ const currentYear = new Date().getFullYear();
   {description && <meta name="description" content={description} />}
   {description && <meta property="og:title" content={title} />}
   {description && <meta property="og:description" content={description} />}
+  <script type="application/ld+json" set:html={structuredData} />
   <slot name="head" />
 </head>
 <body>
