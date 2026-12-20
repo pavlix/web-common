@@ -20,6 +20,7 @@ interface Props {
     name: string;
     url: string;
     image?: string;
+    jobTitle?: string;
     sameAs?: string[];
   };
 }
@@ -61,6 +62,7 @@ const structuredData = JSON.stringify({
           name: entity.name,
           url: entity.url,
           ...(entity.image ? { image: new URL(entity.image, siteUrl ?? pageUrl).toString() } : {}),
+          ...(entity.jobTitle ? { jobTitle: entity.jobTitle } : {}),
           ...(entity.sameAs ? { sameAs: entity.sameAs } : {}),
         }]
       : []),
