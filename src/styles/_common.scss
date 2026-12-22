@@ -399,7 +399,8 @@ article p {
   }
 }
 
-.hero-photo-wrap {
+.hero-photo-wrap,
+.hero-photo {
   position: relative;
   order: 2;
   flex: 1 1 10rem;
@@ -407,7 +408,7 @@ article p {
   width: 100%;
   margin-top: 1rem;
 
-  @media (min-width: $narrow-viewport) {
+@media (min-width: $narrow-viewport) {
     align-self: flex-start;
   }
 }
