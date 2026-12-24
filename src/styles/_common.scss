@@ -418,6 +418,14 @@ article p {
   height: auto;
   object-fit: cover;
   display: block;
+  mask-image:
+    linear-gradient(to right, transparent, black 35%, black 65%, transparent),
+    linear-gradient(to bottom, transparent, black 35%, black 65%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, black 35%, black 65%, transparent),
+    linear-gradient(to bottom, transparent, black 35%, black 65%, transparent);
+  -webkit-mask-composite: source-in, source-in;
 }
 
 // Markup: `.hero-dark > .hero.container`, see the theme-css skill.
