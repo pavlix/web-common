@@ -205,9 +205,10 @@ hr {
   .lang-switch {
     display: inline-flex;
     align-items: center;
-    gap: 0.15rem;
+    align-self: center;
+    gap: 0.1rem;
     margin-left: auto;
-    padding: 0.2rem;
+    padding: 0.1rem;
     border-radius: 999px;
     background-color: color.adjust($page-bg, $lightness: -6%);
 
@@ -215,11 +216,11 @@ hr {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 2.5rem;
-      min-height: 1.75rem;
-      padding: 0 0.6rem;
+      min-width: 2rem;
+      min-height: 1.25rem;
+      padding: 0 0.45rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 600;
       line-height: 1;
       color: $text-secondary;
