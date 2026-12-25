@@ -4,6 +4,10 @@ export interface NavLink {
   url: string;
 }
 
+export interface LanguageLink extends NavLink {
+  lang: string;
+}
+
 interface Props {
   title: string;
   siteTitle: string;
@@ -12,6 +16,7 @@ interface Props {
   copyrightUrl?: string;
   lang?: string;
   sections?: NavLink[];
+  languageSwitch?: LanguageLink[];
   description?: string;
   showHeader?: boolean;
   hamburgerNav?: boolean;
@@ -33,6 +38,7 @@ const {
   copyrightUrl,
   lang = "en",
   sections = [],
+  languageSwitch = [],
   description,
   showHeader = true,
   hamburgerNav = true,
@@ -101,9 +107,28 @@ const structuredData = JSON.stringify({
         <input type="checkbox" id="section-nav-toggle" class="section-nav-toggle" />
         <label for="section-nav-toggle" class="hamburger" aria-label="Menu">☰</label>
         <div class="section-nav-links">
-          {sections.map((section) => (
+          {sections.slice(0, -1).map((section) => (
             <a href={section.url}>{section.name}</a>
           ))}
+          {languageSwitch.length > 0 && (
+            <div class="lang-switch" role="group" aria-label="Language">
+              {languageSwitch.map((option) => (
+                <a
+                  href={option.url}
+                  hreflang={option.lang}
+                  lang={option.lang}
+                  aria-current={option.lang === lang ? "true" : undefined}
+                >
+                  {option.name}
+                </a>
+              ))}
+            </div>
+          )}
+          {sections.length > 0 && (
+            <a href={sections[sections.length - 1].url}>
+              {sections[sections.length - 1].name}
+            </a>
+          )}
         </div>
       </div>
     </nav>
