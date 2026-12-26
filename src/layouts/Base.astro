@@ -22,6 +22,7 @@ interface Props {
   hamburgerNav?: boolean;
   entity?: {
     type: "Person" | "Organization";
+    id?: string;
     name: string;
     url: string;
     image?: string;
@@ -51,7 +52,7 @@ const pageUrl = siteUrl
   ? new URL(Astro.url.pathname, siteUrl).toString()
   : Astro.url.toString();
 const websiteId = `${siteUrl ?? pageUrl}/#website`;
-const entityId = entity ? `${entity.url}#${entity.type.toLowerCase()}` : undefined;
+const entityId = entity?.id ?? (entity ? `${entity.url}#${entity.type.toLowerCase()}` : undefined);
 const structuredData = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
@@ -90,6 +91,7 @@ const structuredData = JSON.stringify({
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href={pageUrl} />
   <title>{title}</title>
   {description && <meta name="description" content={description} />}
   {description && <meta property="og:title" content={title} />}
